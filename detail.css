@@ -1,0 +1,212 @@
+/* ===== 1. Header Gambar Detail ===== */
+/* Ini adalah style untuk gambar besar di bagian atas halaman detail */
+.detail-header {
+    height: 50vh;
+    background-size: cover;
+    background-position: center;
+    border-radius: 16px;
+    position: relative; /* Diperlukan agar .overlay bisa diposisikan di dalamnya */
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Overlay gradient hitam di atas gambar header */
+.detail-header .overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem;
+    /* Gradient dari hitam (bawah) ke transparan (atas) */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 10%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* Judul (Nama Wisata) di dalam header */
+.detail-header .overlay h1 {
+    font-size: 3rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* Lokasi di dalam header */
+.detail-header .overlay .location {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ===== 2. Konten Detail (Deskripsi, Galeri, Peta) ===== */
+/* Ini adalah panel 'glassmorphism' yang berisi deskripsi dan peta */
+.detail-body {
+    padding: 2rem;
+    /* Menggunakan class .glass-panel dari style.css */
+}
+
+/* Sub-judul (cth: "Deskripsi", "Galeri Foto", "Lokasi di Peta") */
+.detail-body h3 {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    border-left: 4px solid #0d6efd; /* Garis aksen biru */
+    padding-left: 0.75rem;
+}
+
+/* Teks paragraf deskripsi */
+.detail-body p {
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* (Style Sidebar Footer ini sudah ada di style.css, */
+/* tapi didefinisikan lagi di sini. Ini tidak masalah, tapi bisa dihapus jika style.css selalu dimuat) */
+.sidebar-footer {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+.profile-pic {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.2rem;
+}
+.profile-name {
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ===== 3. Galeri Foto ===== */
+/* Style untuk 3 gambar kecil di bawah deskripsi */
+.gallery-img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover; /* Memastikan gambar pas tanpa distorsi */
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-img:hover {
+    transform: scale(1.05); /* Efek zoom saat di-hover */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== 4. Peta Google Maps (iframe) ===== */
+.map-embed {
+    border: 0;
+    border-radius: 12px;
+    width: 100%;
+    height: 300px;
+    /* [PENTING] Filter 'invert' dan 'grayscale' */
+    /* Ini adalah trik CSS untuk membuat tampilan Google Maps menjadi 'dark mode' */
+    /* agar cocok dengan tema website. */
+    filter: invert(90%) grayscale(40%);
+}
+
+/* Style tambahan untuk paragraf deskripsi (latar belakang gelap) */
+.col-lg-8 p {
+    background-color: rgba(0, 0, 0, 0.3);
+    text-shadow: -2px 2px 1px black;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* ===== 5. Media Query (Responsif) ===== */
+@media (max-width: 768px) {
+    /* Mengecilkan font judul di HP */
+    .detail-header .overlay h1 {
+        font-size: 2rem;
+    }
+    .top-button-wrapper {
+        right: 20px;
+        position: relative;
+    }
+    /* Menyembunyikan sidebar di HP (layout jadi 1 kolom) */
+    .sidebar{
+        display: none;
+    }
+    .main-content{
+        margin-left: 10px;
+        width: 100% !important; /* Konten memakan lebar penuh */
+    }
+    .detail-content{
+        justify-content: space-between;
+    }
+}
+
+@media (max-width: 992px) {
+    /* Menyembunyikan panel bencana di tablet */
+    .disaster-panel{
+        display: none;
+    }
+    /* Mengatur ulang layout konten utama di tablet */
+    .main-content{
+        width: 70%;
+        left: 20%;
+    }
+}
+
+/* (Style duplikat dari style.css, bisa diabaikan/dihapus) */
+.top-button-wrapper {
+    right: 20px;
+    position: relative;
+}
+.disaster-panel .btn {
+    top: 85%;
+    position: absolute;
+    color: white;
+    border-style: solid;
+    border-color: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    width: 85%;
+    font-size: 20px;
+}
+.disaster-panel .btn:hover {
+    background-color: white;
+    color: black;
+}
+.disaster-panel .btn:hover {
+    background-color: white;
+    color: black;
+}
+
+
+/* ===== 6. Navigasi Atas (Tombol & Konter) ===== */
+/* Wadah untuk tombol 'Kembali', 'Konter', 'Mundur', 'Lanjut' */
+.top-button-wrapper {
+    display: flex;
+    justify-content: space-between; /* Menyebar elemen (Kembali, Konter, Nav) */
+    align-items: center;
+    gap: 10px;
+}
+
+/* Wadah untuk tombol 'Mundur' dan 'Lanjut' */
+.detail-navigation {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Style untuk konter (cth: "5 / 15") */
+.detail-page-counter {
+    font-size: 1rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    /* Efek glassmorphism tipis */
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.375rem 1rem;
+    border-radius: 0.375rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    white-space: nowrap; /* Mencegah teks turun baris */
+}

@@ -1,0 +1,500 @@
+/* Import Font */
+body {
+    font-family: 'Poppins', sans-serif;
+    /* [PENTING] Latar belakang utama (fixed) */
+    background-image: url('https://images4.alphacoders.com/590/thumb-1920-590125.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Membuat background tidak ikut scroll */
+    color: #ffffff;
+    overflow-x: hidden; /* Mencegah scroll horizontal */
+}
+
+/* Custom Scrollbar */
+/* Mengatur tampilan scrollbar browser */
+::-webkit-scrollbar {
+    width: 8px;
+    background: rgba(252, 165, 15, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* Glassmorphism Effect */
+/* [PENTING] Class 'glass-panel' ini adalah class global */
+/* Digunakan di banyak elemen (modal AI, filter, kartu) untuk efek 'kaca buram'. */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.1); /* Latar transparan */
+    backdrop-filter: blur(15px); /* Efek blur pada konten di belakangnya */
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== Sidebar Kiri (Navigasi Utama) ===== */
+.sidebar {
+    position: fixed; /* Tetap di posisi saat di-scroll */
+    top: 20px;
+    left: 20px;
+    bottom: 20px;
+    width: 260px;
+    z-index: 1000; /* Tampil di atas konten lain */
+    padding: 1.5rem;
+    transition: width 0.3s ease, transform 0.3s ease-in-out;
+    
+    /* Efek Glassmorphism untuk Sidebar */
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    
+    display: flex;
+    flex-direction: column; /* Mengatur item (header, nav, footer) secara vertikal */
+}
+
+.card-body {
+    padding: 15px;
+}
+
+.sidebar-header {
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: #fff;
+}
+
+/* Link navigasi di sidebar */
+.sidebar .nav-link {
+    color: rgba(247, 247, 247, 0.8);
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.sidebar .nav-link i {
+    margin-right: 1rem;
+    width: 20px;
+    text-align: center;
+}
+
+/* Efek hover & aktif pada link sidebar */
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    transform: translateX(5px); /* Efek geser sedikit ke kanan */
+}
+
+/* Footer Sidebar (Profil Pengguna) */
+.sidebar-footer {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: auto; /* [PENTING] Mendorong footer ke bagian paling bawah sidebar */
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.profile-pic {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.2rem;
+}
+
+.profile-name {
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Menampilkan '...' jika nama terlalu panjang */
+}
+
+/* ===== Konten Utama (Tengah) ===== */
+.main-content {
+    /* [PENTING] Memberi 'jarak' agar tidak tertimpa sidebar kiri dan kanan */
+    margin-left: 280px;
+    margin-right: 320px;
+    padding: 20px;
+    transition: margin-left 0.3s ease;
+}
+
+/* ===== Sidebar Kanan (Info Bencana) ===== */
+.disaster-panel {
+    position: fixed; /* Tetap di posisi saat di-scroll */
+    top: 20px;
+    right: 20px;
+    bottom: 20px;
+    width: 300px;
+    z-index: 999;
+    padding: 1.5rem;
+    
+    /* Efek Glassmorphism Kemerahan (tema bencana) */
+    background: rgba(200, 50, 50, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.disaster-panel .alert {
+    background: rgba(255, 255, 255, 0.1); /* Alert transparan */
+    border: none;
+    color: #fff;
+}
+
+.disaster-panel .alert-heading {
+    color: #fff;
+}
+
+/* Tombol Donasi di panel bencana */
+.disaster-panel .btn {
+    top: 85%;
+    position: absolute; /* Diposisikan absolut di dalam panel bencana */
+    color: white;
+    border-style: solid;
+    border-color: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    width: 85%;
+    font-size: 20px;
+}
+
+.disaster-panel .btn:hover {
+    background-color: white;
+    color: black;
+}
+
+
+/* ===== Header Carousel (Slideshow) ===== */
+#headerCarousel .carousel-item {
+    height: 400px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Overlay gradient hitam di bawah gambar carousel */
+#headerCarousel .carousel-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Gradient dari hitam transparan ke transparan penuh */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 60%);
+}
+
+#headerCarousel .carousel-caption {
+    bottom: 40px;
+    text-align: left;
+    left: 40px;
+    right: 40px;
+}
+
+#headerCarousel .carousel-caption h2 {
+    font-weight: 600;
+}
+
+/* ===== Filter Bar ===== */
+.filter-bar {
+    padding: 1.5rem;
+    margin-top: -60px; /* [PENTING] Trik agar filter 'menempel' di bawah carousel */
+    position: relative; /* Agar bisa 'naik' di atas elemen lain */
+    z-index: 10;
+    
+    /* Efek Glassmorphism (lebih gelap) */
+    background: rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    display: flex !important;
+}
+.Text_filter{
+    display: flex;
+    gap: 10px;
+    width: 95%;
+}
+
+/* Input & Select di dalam Filter Bar */
+.filter-bar .form-control,
+.filter-bar .form-select {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border-radius: 8px;
+}
+
+.filter-bar .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.filter-bar .form-select {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.filter-bar .form-select option {
+    color: #333; /* Opsi dropdown dibuat hitam agar terbaca */
+}
+
+/* Ikon search di filter bar */
+.filter-bar .input-group-text {
+    background-color: rgba(29, 29, 29, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border-radius: 8px 0 0 8px;
+}
+
+.filter-bar .btn-primary {
+    background: #0d6efd;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* ===== Kartu Wisata (Place Card) ===== */
+/* Ini adalah style untuk setiap kartu di 'wisata-grid' */
+.place-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Efek 'mengangkat' saat di-hover */
+.place-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.place-card .card-img-top {
+    height: 200px;
+    object-fit: cover; /* Memastikan gambar terisi penuh tanpa distorsi */
+    transition: transform 0.3s ease;
+}
+
+/* Efek 'zoom' gambar saat kartu di-hover */
+.place-card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+.place-card .card-body {
+    color: #fff;
+}
+
+.place-card .card-title {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.place-card .card-location {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 1rem;
+}
+
+.place-card .card-location i {
+    margin-right: 5px;
+}
+
+.place-card .card-text {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+.title_tablet{
+    display: none;
+}
+
+/* ===== Media Query (Responsif) ===== */
+/* [PENTING] Breakpoint 992px (Tablet/Mobile) */
+@media (max-width: 992px) {
+    /* Mengatur filter bar agar menjadi vertikal di mobile */
+    .filter-bar {
+      display: flex !important; 
+      flex-direction: row;
+      gap: 1rem; 
+    }
+    .filter-bar .col-lg-3{
+        width: 95%;
+    }
+    .filter-bar .col-lg-2{
+        width: 95%;
+    }
+    .filter-bar .col-lg-5{
+        width: 95%;
+    }
+
+    .Text_filter {
+      display: grid; /* Mengubah filter menjadi grid (tumpuk ke bawah) */
+      gap: 10px;
+      flex: 1; 
+    }
+    
+    .sidebar-header span{
+        font-size: 20px
+    }
+
+    /* Mengecilkan tinggi Carousel di mobile */
+    #headerCarousel .carousel-item {
+        height: 300px;
+    }
+
+    #headerCarousel .carousel-caption {
+        bottom: 20px;
+        left: 20px;
+        right: 20px;
+    }
+
+    #headerCarousel .carousel-caption h2 {
+        font-size: 1.5rem;
+    }
+
+    /* Memindahkan posisi tombol AI di mobile */
+    .fab-ai {
+        right: 30px;
+    }
+}
+
+/* Link untuk kartu (agar seluruh kartu bisa diklik) */
+.card-link {
+    text-decoration: none;
+    display: block;
+}
+
+/* ===== Tombol AI (Floating Action Button) ===== */
+.fab-ai {
+    position: fixed; /* Tetap di posisi saat scroll */
+    bottom: 30px;
+    right: 320px; /* Disesuaikan agar tidak tertimpa panel bencana */
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #0d6efd;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    z-index: 1050; /* Tampil di atas segalanya */
+    transition: all 0.3s ease;
+    animation: pulse-animation 2s infinite; /* Efek 'berdenyut' */
+}
+
+.fab-ai:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Animasi 'denyut' untuk tombol AI */
+@keyframes pulse-animation {
+    0% {
+        box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.7);
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px rgba(13, 110, 253, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(13, 110, 253, 0);
+    }
+}
+
+/* ===== Styling Modal Chat AI ===== */
+/* Ini adalah style untuk popup (modal) AI */
+#aiChatModal .modal-content {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    /* Menggunakan class .glass-panel dari atas */
+}
+
+#aiChatModal .modal-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+#aiChatModal .modal-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Input teks di dalam modal AI */
+#aiChatModal .form-control {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+#aiChatModal .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Styling Chat Box */
+/* Wadah untuk menampung bubble chat */
+#chat-box {
+    height: 400px;
+    display: flex;
+    flex-direction: column; /* Chat ditumpuk ke bawah */
+    gap: 10px;
+    padding: 1rem;
+    overflow-y: auto; /* Bisa di-scroll jika chat penuh */
+}
+
+/* Style umum untuk bubble chat */
+.chat-bubble {
+    padding: 10px 15px;
+    border-radius: 15px;
+    max-width: 80%;
+    line-height: 1.5;
+}
+
+/* Bubble chat dari AI (kiri) */
+.chat-bubble.ai {
+    background: rgba(255, 255, 255, 0.2);
+    border-bottom-left-radius: 2px;
+    align-self: flex-start; /* Menempel ke kiri */
+}
+
+/* Bubble chat dari User (kanan) */
+.chat-bubble.user {
+    background: #0d6efd;
+    border-bottom-right-radius: 2px;
+    align-self: end; /* Menempel ke kanan */
+    color: white;
+}
+.chat-bubble.typing {
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.7);
+    background: none;
+}

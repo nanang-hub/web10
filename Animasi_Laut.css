@@ -1,0 +1,213 @@
+/* == 1. Wadah Utama Animasi (Akuarium) == */
+.container {
+    background-color: rgb(104, 177, 201); /* Warna air laut */
+    width: 50vw;
+    height: 70vh;
+    border: 2vh;
+    border-radius: 1vh;
+    border-color: white;
+    border-style: solid;
+    position: relative; /*Acuan untuk elemen-elemen absolut di dalamnya */
+    overflow: hidden; /* Menyembunyikan ikan/gelembung yg keluar area */
+}
+
+.layar {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+}
+
+/* == 2. Dasar Laut (Pasir) == */
+.ground {
+    position: absolute;
+    width: 100%;
+    height: 5vh;
+    background-color: rgb(229, 200, 122); /* Warna pasir */
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+}
+
+/* Lapisan tipis di atas pasir */
+.lapisan {
+    background-color: rgb(244, 202, 125);
+    width: 100%;
+    height: 1vh;
+    position: absolute;
+}
+
+/* == 3. Rumput Laut == */
+.plant {
+    position: absolute;
+    background-color: green;
+    bottom: 0;
+    width: 1vw;
+    border-radius: 2vw;
+    z-index: 9;
+    transform-origin: bottom center; /*Titik pivot untuk animasi goyang */
+}
+
+/* Posisi & durasi animasi berbeda-beda untuk setiap rumput */
+.plant1 {
+    left: 20%;
+    height: 22vh;
+    /* Animasi 'rumput' selama 4 detik, bolak-balik (alternate) */
+    animation: rumput 4s infinite ease-in-out alternate;
+}
+
+.plant2 {
+    left: 45%;
+    height: 33vh;
+    animation: rumput 6s infinite ease-in-out alternate;
+}
+
+.plant3 {
+    left: 80%;
+    height: 26vh;
+    animation: rumput 5s infinite ease-in-out alternate;
+}
+
+/* [ANIMASI] Goyangan Rumput Laut */
+@keyframes rumput {
+    /* 'alternate' akan membuat animasi bolak-balik dari 'from' ke 'to' */
+    from {
+        transform: rotate(-8deg); /* Goyang ke kiri */
+    }
+    to {
+        transform: rotate(8deg); /* Goyang ke kanan */
+    }
+}
+
+/* == 4. Gelembung Udara == */
+.buble {
+    background-color: beige;
+    position: absolute;
+    width: 3vw;
+    height: 3vw;
+    border-radius: 100%;
+    opacity: 0.1; /* Dibuat sangat transparan */
+    bottom: 0;
+    z-index: 12; 
+}
+
+/* Posisi & durasi animasi berbeda-beda untuk setiap gelembung */
+.buble1 { left: 20%; animation: buble 9s infinite; }
+.buble2 { left: 45%; animation: buble 10s infinite; }
+.buble3 { left: 90%; animation: buble 8s infinite; }
+.buble4 { left: 76%; animation: buble 9s infinite; }
+.buble5 { left: 5%; animation: buble 8s infinite; }
+
+/* [ANIMASI] Gelembung Naik */
+@keyframes buble {
+    0% { transform: translateY(0); } /* Mulai dari dasar */
+    100% { transform: translateY(-800%); } /* Naik ke atas */
+}
+
+/* == 5. Ikan (Badan) == */
+.fish {
+    left: 100%; /* Mulai dari luar layar sebelah kanan */
+    position: absolute;
+    border-radius: 40% 40% 40% 40%; /* Badan ikan oval */
+    width: 52px;
+    height: 30px;
+    z-index: 5;
+}
+
+/* Warna & durasi renang berbeda-beda */
+.fish1 {
+    top: 10%;
+    background-color: beige;
+    animation: renang 19s infinite linear;
+    animation-delay: -5s; /*Delay negatif agar ikan langsung muncul */
+}
+
+.fish2 {
+    top: 30%;
+    background-color: rgb(62, 89, 245);
+    animation: renang 14s infinite linear;
+    animation-delay: -10s;
+}
+
+.fish3 {
+    top: 40%;
+    background-color: rgb(240, 240, 207);
+    animation: renang 10s infinite linear;
+    animation-delay: -2s;
+}
+.fish4 {
+    top: 60%;
+    background-color: #1e90ff;
+    animation: renang 15s infinite linear;
+    animation-delay: -15s;
+}
+
+.fish5 {
+    top: 20%;
+    background-color: #dc143c;
+    animation: renang 12s infinite linear;
+    animation-delay: 0s;
+}
+
+/* == 6. Ikan (Mata) == */
+.eye {
+    position: absolute;
+    color: black;
+    top: 5px;
+    left: 10px;
+    margin: 0;
+    line-height: 1;
+    font-size: 1.2rem;
+    font-weight: bold;
+    animation: blink 3s infinite;
+}
+
+/* [ANIMASI] Mata Kedip */
+@keyframes blink {
+    0%, 90% { transform: scaleY(1); } /* Mata terbuka */
+    95% { transform: scaleY(0.1); } /* Mata menutup (gepeng) */
+    100% { transform: scaleY(1); } /* Mata terbuka lagi */
+}
+
+/* [ANIMASI] Ikan Berenang */
+@keyframes renang {
+    0% {
+        transform: translateX(0); /* Posisi awal (kanan luar layar) */
+    }
+    100% {
+        /* Pindah ke kiri (jauh di luar layar) */
+        transform: translateX(calc(-50vw - 70px)); 
+    }
+}
+
+/* == 7. Ikan (Ekor) == */
+/*Ekor dibuat menggunakan border segitiga */
+.tail {
+    position: absolute;
+    left: 45px; /* Posisi di belakang badan ikan */
+    border-bottom: 37px solid;
+    border-right: 37px solid;
+    border-top-left-radius: 100%;
+    border-bottom-left-radius: 100%;
+    top: -3px; 
+    
+    /* [PENTING] Animasi ekor */
+    transform-origin: 0% 50%; /* Titik pivot di pangkal ekor */
+    animation: wag 0.8s infinite alternate ease-in-out;
+}
+
+/* [ANIMASI] Ekor Bergoyang (Wag) */
+@keyframes wag {
+    from {
+        transform: rotate(15deg); /* Goyang ke atas */
+    }
+    to {
+        transform: rotate(-15deg); /* Goyang ke bawah */
+    }
+}
+
+/* Warna ekor disesuaikan dengan warna badan ikan */
+.tail1 { border-color: orange; }
+.tail2 { border-color: rgb(73, 143, 255); }
+.tail3 { border-color: rgb(218, 184, 120); }
+.tail4 { border-color: #87cefa; } /* Ekor biru muda */
+.tail5 { border-color: #ff6f61; } /* Ekor merah muda */
